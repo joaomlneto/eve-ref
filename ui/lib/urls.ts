@@ -1,5 +1,5 @@
 import refdataApi from "~/refdata";
-import {ANCIENT_RELICS, BLUEPRINT, SKINS} from "~/lib/categoryConstants";
+import {ANCIENT_RELICS, BLUEPRINT, SKINS} from "./categoryConstants";
 
 export const MARKEE_DRAGON_URL = "https://store.markeedragon.com/affiliate.php?id=933&redirect=index.php?cat=4";
 export const EVE_REFERRAL_URL = "https://www.eveonline.com/signup?invc=b28d194d-7181-4bf0-8e3f-72cebbc7ca7d";
@@ -15,11 +15,13 @@ export const DISCORD_URL = "/discord";
 export const REAL_DISCORD_URL = "https://discord.gg/fZYPAxFyXG";
 export const GITHUB_URL = "https://github.com/autonomouslogic/eve-ref/";
 export const YOUTUBE_URL = "https://www.youtube.com/@eve-ref";
+export const ICON_SERVER_URL = "https://icons.jita.space";
 
 export async function getTypeIconUrl(typeId: number, variation?: string): Promise<string> {
     const inventoryType = await refdataApi.getType({typeId});
     if (inventoryType.categoryId == SKINS) {
-        return "";
+        // images.evetech.net has no SKIN icons.
+        return `${ICON_SERVER_URL}/types/${typeId}/icon`;
     }
     if (!variation) {
         switch (inventoryType.categoryId) {

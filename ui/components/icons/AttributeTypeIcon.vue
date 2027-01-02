@@ -1,7 +1,6 @@
 <script setup lang="ts">
+import {ICON_SERVER_URL} from "~/lib/urls";
 import {type DogmaAttribute} from "~/refdata-openapi";
-
-const iconServer = "https://icons.jita.space";
 
 const props = defineProps<{
 	dogmaAttribute: DogmaAttribute,
@@ -10,7 +9,7 @@ const props = defineProps<{
 
 const realSize = props.size || 25;
 const iconId = props.dogmaAttribute.iconId || 0;
-const iconUrl = `${iconServer}/icons/${iconId}`;
+const iconUrl = `${ICON_SERVER_URL}/icons/${iconId}`;
 </script>
 
 <template>
